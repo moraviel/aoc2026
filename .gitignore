@@ -1,0 +1,5 @@
+# AoC asks not to publish puzzle inputs
+days/*/input.txt
+days/*/example.txt
+.idea/*
+*.iml
