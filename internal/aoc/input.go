@@ -4,6 +4,7 @@ package aoc
 import (
 	"math/rand/v2"
 	"os"
+	"sort"
 	"strconv"
 	"strings"
 )
@@ -23,6 +24,11 @@ func Lines(input string) []string {
 		return nil
 	}
 	return strings.Split(input, "\n")
+}
+
+// Chars splits the input into characters.
+func Chars(input string) []string {
+	return strings.Split(input, "")
 }
 
 // Blocks splits the input into blocks separated by blank lines.
@@ -120,4 +126,16 @@ func CountOccurrences(nums []int, target int) int {
 		}
 	}
 	return count
+}
+
+func RainbowSort(lines []string, enc, dec *strings.Replacer) []string {
+	out := make([]string, len(lines))
+	for i, l := range lines {
+		out[i] = enc.Replace(l)
+	}
+	sort.Strings(out)
+	for i, l := range out {
+		out[i] = dec.Replace(l)
+	}
+	return out
 }
