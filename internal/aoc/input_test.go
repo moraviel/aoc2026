@@ -7,7 +7,7 @@ import (
 
 func TestGrid(t *testing.T) {
 	got := Grid("ab\n\ncd")
-	want := [][]rune{{'a', 'b'}, {}, {'c', 'd'}}
+	want := [][]string{{"a", "b"}, {}, {"c", "d"}}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("got %q, want %q", got, want)
 	}

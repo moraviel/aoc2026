@@ -2,6 +2,7 @@
 package aoc
 
 import (
+	"fmt"
 	"math/rand/v2"
 	"os"
 	"sort"
@@ -52,11 +53,11 @@ func Ints(s string) []int {
 
 // Grid splits the input into a 2D grid of characters, one row per line.
 // Empty lines become empty rows.
-func Grid(input string) [][]rune {
+func Grid(input string) [][]string {
 	lines := Lines(input)
-	grid := make([][]rune, len(lines))
+	grid := make([][]string, len(lines))
 	for i, line := range lines {
-		grid[i] = []rune(line)
+		grid[i] = Chars(line)
 	}
 	return grid
 }
@@ -138,4 +139,10 @@ func RainbowSort(lines []string, enc, dec *strings.Replacer) []string {
 		out[i] = dec.Replace(l)
 	}
 	return out
+}
+
+func PrintGrid(grid [][]string) {
+	for _, row := range grid {
+		fmt.Println(strings.Join(row, " "))
+	}
 }
