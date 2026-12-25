@@ -6,7 +6,7 @@ import (
 	"slices"
 )
 
-func Part1(input string) any {
+func Part1(input string) int {
 	numbers := aoc.Ints(input)
 	res := 1
 
@@ -35,7 +35,7 @@ func Part1(input string) any {
 	return res
 }
 
-func Part2(input string) any {
+func Part2(input string) int {
 	numbers := aoc.Ints(input)
 	res := 1
 

@@ -4,7 +4,7 @@ import (
 	"AdventOfCode_2026/internal/aoc"
 )
 
-func Part1(input string) any {
+func Part1(input string) int {
 	treeMap := aoc.Grid(input)
 
 	counter := 0
@@ -28,7 +28,7 @@ func checkSquare(treeMap [][]string, row int, column int, counter int) int {
 	return counter
 }
 
-func Part2(input string) any {
+func Part2(input string) int {
 	treeMap := aoc.Grid(input)
 
 	counter := 0

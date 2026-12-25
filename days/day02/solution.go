@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-func Part1(input string) any {
+func Part1(input string) int {
 	instructions := aoc.Lines(input)[0]
 	steps := 0
 	const patern = "roygbv"
@@ -25,7 +25,7 @@ func Part1(input string) any {
 	return steps
 }
 
-func Part2(input string) any {
+func Part2(input string) int {
 	enc := strings.NewReplacer("r", "a", "o", "f", "y", "e", "g", "d", "b", "c", "v", "b")
 	dec := strings.NewReplacer("a", "r", "b", "v", "c", "b", "d", "g", "e", "y", "f", "o")
 	instructions := strings.Join(aoc.RainbowSort(aoc.Chars(input), enc, dec), "")
