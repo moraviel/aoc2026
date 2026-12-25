@@ -4,12 +4,36 @@ import (
 	"AdventOfCode_2026/internal/aoc"
 )
 
-func Part1(input string) int {
-	lines := aoc.Lines(input)
-	_ = lines
-	return 0
+func fits(line string, length int) bool {
+	known := make([]byte, length)
+
+	for i := range len(line) {
+		c := line[i]
+		if c == '?' {
+			continue
+		}
+		p := i % length
+		if known[p] != 0 && known[p] != c {
+			return false
+		}
+		known[p] = c
+	}
+
+	return true
 }
 
-func Part2(input string) int {
-	return 0
+func Part1(input string) any {
+	instructions := 0
+	for _, line := range aoc.Lines(input) {
+		length := 1
+		for !fits(line, length) {
+			length++
+		}
+		instructions += length
+	}
+	return instructions
+}
+
+func Part2(input string) any {
+	return nil
 }
